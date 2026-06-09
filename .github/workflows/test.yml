@@ -1,0 +1,19 @@
+name: test-pipeline
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  intentional-failure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run failing test
+        run: |
+          echo "Simulating a failing test"
+          python -c "assert 1 == 2, 'expected 2 to equal 1'"
+
+  occasional-success:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "this one passes"
